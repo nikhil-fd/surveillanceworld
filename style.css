@@ -312,26 +312,45 @@
 
         /* Marquee Section */
         .marquee-section {
-            background: linear-gradient(135deg, #025010, #438b3c);
-            border-bottom: 2px solid rgba(212,160,23,0.3);
+            background: linear-gradient(135deg, #132714 0%, #081208 100%);
+            border-bottom: 2px solid rgba(212, 160, 23, 0.3);
             padding: 1rem 5%;
             margin-top: 108px;
             overflow: hidden;
+            white-space: nowrap;
         }
 
+        /* Moving Text */
         .marquee {
-            color: #ffd900;
+            display: inline-block;
+            color: #F5C96A;
             font-weight: 600;
             font-size: 1rem;
             white-space: nowrap;
+            padding-left: 100%;
             animation: scroll-left 30s linear infinite;
+            cursor: pointer;
+            will-change: transform;
         }
 
-        @keyframes scroll-left {
-            0% {
-                transform: translateX(100%);
+        /* Pause on Desktop Hover */
+        @media (hover: hover) and (pointer: fine) {
+            .marquee-section:hover .marquee {
+                animation-play-state: paused;
             }
-            100% {
+        }
+
+        /* Pause on Mobile Touch */
+        .marquee-section:active .marquee {
+            animation-play-state: paused;
+        }
+
+        /* Animation */
+        @keyframes scroll-left {
+            from {
+                transform: translateX(0);
+            }
+            to {
                 transform: translateX(-100%);
             }
         }
